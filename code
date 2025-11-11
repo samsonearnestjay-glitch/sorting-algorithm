@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bubble Sort Program</title>
+</head>
+<body>
+    <h2>Bubble Sort (Ascending/Descending)</h2>
+    <form method="post">
+        <label>Enter integers (comma-separated):</label><br>
+        <input type="text" name="numbers" required><br><br>
+        <label>Choose sort order:</label><br>
+        <input type="radio" name="order" value="asc" checked> Ascending
+        <input type="radio" name="order" value="desc"> Descending<br><br>
+        <input type="submit" value="Sort Array">
+    </form>
+    <hr>
+    <?php
+    function bubbleSort($arr, $order) {
+        $n = count($arr);
+        $swapCount = 0;
+        for ($i = 0; $i < $n - 1; $i++) {
+            for ($j = 0; $j < $n - $i - 1; $j++) {
+                $shouldSwap = ($order === "asc" && $arr[$j] > $arr[$j + 1]) || ($order === "desc" && $arr[$j] < $arr[$j + 1]);
+                if ($shouldSwap) {
+                    $temp = $arr[$j];
+                    $arr[$j] = $arr[$j + 1];
+                    $arr[$j + 1] = $temp;
+                    $swapCount++;
+                }
+            }
+        }
+        return array($arr, $swapCount);
+    }
+
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $numbers = array_map('intval', explode(',', $_POST["numbers"]));
+        $order = $_POST["order"];
+        $original = $numbers;
+        list($sorted, $swaps) = bubbleSort($numbers, $order);
+        echo "<h3>Results:</h3>";
+        echo "Original Array: [" . implode(", ", $original) . "]<br>";
+        echo "Sorted ($order): [" . implode(", ", $sorted) . "]<br>";
+        echo "Total Swaps: $swaps<br>";
+    }
+    ?>
+</body>
+</html>
